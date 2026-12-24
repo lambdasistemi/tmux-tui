@@ -36,7 +36,8 @@
           overlays = [ (import rust-overlay) ];
         };
 
-        version = "0.1.0";
+        # release-please bumps Cargo.toml: the release files are named after it
+        version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package.version;
 
         rustToolchain = import ./nix/toolchain.nix { inherit pkgs; };
 
