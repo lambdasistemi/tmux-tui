@@ -61,7 +61,7 @@ jobs:
         # indefinitely, stalling the release pipeline.
         include:
           - arch: aarch64-darwin
-            runner: macos-14
+            runner: macos-15
     env:
       TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
       MODE: >-
@@ -106,7 +106,7 @@ jobs:
           fi
 
       - name: Build, smoke-test, and optionally publish Darwin Homebrew artifacts
-        uses: paolino/dev-assets/darwin-homebrew-release@v0.1.0
+        uses: paolino/dev-assets/darwin-homebrew-release@d843ccb322c7ab3f0871b69a9921ab627183e7cf
         with:
           mode: ${{ env.MODE }}
           tag: ${{ env.TAG }}

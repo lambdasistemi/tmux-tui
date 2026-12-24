@@ -15,7 +15,8 @@
       url = "github:NixOS/bundlers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dev-assets.url = "github:paolino/dev-assets/v0.1.0";
+    # the commit is in flake.lock; Dependabot moves it, with the workflows' pins
+    dev-assets.url = "github:paolino/dev-assets";
   };
 
   outputs =
@@ -36,7 +37,8 @@
           overlays = [ (import rust-overlay) ];
         };
 
-        version = "0.1.0";
+        # release-please bumps Cargo.toml: the release files are named after it
+        version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package.version;
 
         rustToolchain = import ./nix/toolchain.nix { inherit pkgs; };
 

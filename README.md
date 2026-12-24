@@ -73,6 +73,17 @@ curl -L https://github.com/lambdasistemi/tmux-tui/releases/download/v0.1.0/tmux-
 chmod +x ./tmux-tui
 ```
 
+To install for every user, download the DEB or the RPM for your machine and
+install it:
+
+```sh
+sudo dpkg -i tmux-tui-0.1.0-x86_64-linux.deb                # Debian, Ubuntu
+sudo rpm -U --nosignature tmux-tui-0.1.0-x86_64-linux.rpm   # Fedora
+```
+
+Only root can change what these packages install. An earlier package is
+replaced by installing the new one over it.
+
 ### From source (Nix)
 
 ```sh
