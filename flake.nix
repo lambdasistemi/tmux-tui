@@ -15,7 +15,8 @@
       url = "github:NixOS/bundlers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dev-assets.url = "github:paolino/dev-assets/v0.1.0";
+    # the commit is in flake.lock; Dependabot moves it, with the workflows' pins
+    dev-assets.url = "github:paolino/dev-assets";
   };
 
   outputs =
