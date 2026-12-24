@@ -61,7 +61,7 @@ jobs:
         # indefinitely, stalling the release pipeline.
         include:
           - arch: aarch64-darwin
-            runner: macos-14
+            runner: macos-15
     env:
       TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
       MODE: >-
